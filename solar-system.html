@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Planets — Big Planetarium</title>
+    <meta name="description" content="Explore all eight planets of our solar system — from the scorched rock of Mercury to the windswept ice of Neptune.">
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+
+<body>
+
+    <div class="nebula-bg" aria-hidden="true"></div>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="top-header" role="banner">
+        <nav class="menu-bar" aria-label="Main navigation">
+
+            <a href="index.html" class="logo-area" aria-label="Big Planetarium home">
+                <span class="logo-mark">Big</span>
+                <span class="logo-name">Planetarium · Bristol</span>
+            </a>
+
+            <ul class="nav-links" role="list">
+                <li><a href="index.html">Milky Way</a></li>
+                <li><a href="solar-system.html" aria-current="page">Planets</a></li>
+                <li><a href="saturn.html">Saturn</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+
+        <header class="page-hero">
+            <div class="page-container">
+                <p class="section-label reveal">Solar System</p>
+                <h1 class="reveal">Eight worlds.<br>One star.</h1>
+                <p class="reveal">
+                    The four inner planets have solid surfaces you can stand on.
+                    Beyond the asteroid belt, the gas and ice giants rule a realm
+                    of storms, rings, and strange moons.
+                </p>
+            </div>
+        </header>
+
+        <section aria-labelledby="inner-title">
+            <div class="page-container">
+                <p class="section-label reveal">Terrestrial worlds</p>
+                <h2 id="inner-title" class="planets-section-heading reveal">The inner planets</h2>
+            </div>
+
+            <!-- planet images: 800×800px square crop minimum -->
+            <div class="planet-stack" role="list">
+
+                <article class="planet-row reveal" role="listitem" aria-labelledby="mercury-title">
+                    <div class="planet-row-img">
+                        <img src="/Planets/mercury.jpg" alt="Mercury in true colour — a grey, heavily cratered world" loading="lazy">
+                    </div>
+                    <div class="planet-row-body">
+                        <p class="planet-tag">01 · Closest to the Sun</p>
+                        <h2 id="mercury-title">Mercury</h2>
+                        <p class="planet-tagline">The smallest planet — a scorched, cratered rock.</p>
+                        <p class="planet-intro">Despite being the closest planet to the Sun, Mercury is not the hottest — it has almost no atmosphere to trap heat, so temperatures swing wildly between day and night.</p>
+                        <ul class="planet-facts" role="list">
+                            <li class="compact-fact">Smallest planet in the solar system — only slightly larger than our Moon</li>
+                            <li class="compact-fact">One year lasts only 88 Earth days, making it the fastest orbiting planet</li>
+                            <li class="compact-fact">Surface reaches 430 °C in the day and drops to −180 °C at night</li>
+                            <li class="compact-fact">Speeds around the Sun at 47 km/s — faster than any other planet</li>
+                            <li class="compact-fact">Venus is actually hotter, thanks to its thick greenhouse atmosphere</li>
+                            <li class="compact-fact">Has a surprisingly large iron core that takes up 85% of its radius</li>
+                            <li class="compact-fact">The planet is slowly shrinking as its core cools and contracts</li>
+                            <li class="compact-fact">Water ice survives in permanently shadowed craters near the poles</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="planet-row reversed reveal" role="listitem" aria-labelledby="venus-title">
+                    <div class="planet-row-img">
+                        <img src="/Planets/venus.jpg" alt="Venus — a bright sphere smothered in thick yellow clouds" loading="lazy">
+                    </div>
+                    <div class="planet-row-body">
+                        <p class="planet-tag">02 · Earth's toxic twin</p>
+                        <h2 id="venus-title">Venus</h2>
+                        <p class="planet-tagline">The hottest planet — and it spins backwards.</p>
+                        <p class="planet-intro">Venus is almost the same size as Earth, but the similarities end there. Its thick atmosphere traps so much heat that the surface is hot enough to melt lead, making it the most hostile place in the inner solar system.</p>
+                        <ul class="planet-facts" role="list">
+                            <li class="compact-fact">Hottest planet at around 460 °C — hotter than Mercury despite being farther from the Sun</li>
+                            <li class="compact-fact">Rotates in the opposite direction to most planets, so the Sun rises in the west</li>
+                            <li class="compact-fact">Completely covered in thick clouds of sulphuric acid</li>
+                            <li class="compact-fact">A single day on Venus is longer than its entire year</li>
+                            <li class="compact-fact">Almost identical in size and mass to Earth — often called our twin</li>
+                            <li class="compact-fact">Has no magnetic field, leaving its surface exposed to solar wind</li>
+                            <li class="compact-fact">Home to more volcanoes than any other planet in the solar system</li>
+                            <li class="compact-fact">The thick cloud cover means you could never see stars from the ground</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="planet-row reveal" role="listitem" aria-labelledby="earth-title">
+                    <div class="planet-row-img">
+                        <img src="/Planets/earth.jpg" alt="Earth from Apollo 17 — the Blue Marble, showing Africa and cloud systems" loading="lazy">
+                    </div>
+                    <div class="planet-row-body">
+                        <p class="planet-tag">03 · Our home</p>
+                        <h2 id="earth-title">Earth</h2>
+                        <p class="planet-tagline">The only known world with life.</p>
+                        <p class="planet-intro">Earth sits in what astronomers call the habitable zone — just the right distance from the Sun for liquid water to exist on the surface. It is the only place in the known universe confirmed to harbour life.</p>
+                        <ul class="planet-facts" role="list">
+                            <li class="compact-fact">71% of the surface is covered in liquid water — unique in our solar system</li>
+                            <li class="compact-fact">Atmosphere is 78% nitrogen and 21% oxygen, which most life depends on</li>
+                            <li class="compact-fact">A powerful magnetic field deflects harmful solar radiation away from the surface</li>
+                            <li class="compact-fact">Tectonic plates drift and collide, slowly reshaping continents over millions of years</li>
+                            <li class="compact-fact">The Moon stabilises Earth's axial tilt, keeping our seasons relatively predictable</li>
+                            <li class="compact-fact">Densest planet in the solar system thanks to its large iron and nickel core</li>
+                            <li class="compact-fact">Takes exactly 365.25 days to orbit the Sun — hence a leap year every four years</li>
+                            <li class="compact-fact">The Mariana Trench in the Pacific is 11 km deep — the lowest point on Earth</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="planet-row reversed reveal" role="listitem" aria-labelledby="mars-title">
+                    <div class="planet-row-img">
+                        <img src="/Planets/mars.jpg" alt="Mars in true colour — a dusty red planet with polar ice caps" loading="lazy">
+                    </div>
+                    <div class="planet-row-body">
+                        <p class="planet-tag">04 · The Red Planet</p>
+                        <h2 id="mars-title">Mars</h2>
+                        <p class="planet-tagline">Home to the tallest volcano in the solar system.</p>
+                        <p class="planet-intro">Mars has fascinated scientists for centuries. Ancient river channels carved into its surface tell a story of a warmer, wetter world billions of years ago — and rovers are still searching for signs of what may once have lived there.</p>
+                        <ul class="planet-facts" role="list">
+                            <li class="compact-fact">Olympus Mons stands 22 km tall — nearly three times the height of Everest</li>
+                            <li class="compact-fact">Iron oxide dust coating its surface gives Mars its distinctive red colour</li>
+                            <li class="compact-fact">Has two small, irregularly shaped moons called Phobos and Deimos</li>
+                            <li class="compact-fact">Ancient channels and valley networks suggest liquid water once flowed freely</li>
+                            <li class="compact-fact">Valles Marineris stretches 4,000 km — long enough to cross the United States</li>
+                            <li class="compact-fact">A Martian day is called a Sol and lasts just 24 hours and 37 minutes</li>
+                            <li class="compact-fact">Its thin carbon dioxide atmosphere offers almost no protection from radiation</li>
+                            <li class="compact-fact">The most likely destination for the first crewed mission beyond the Moon</li>
+                        </ul>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <div class="page-container">
+            <div class="saturn-callout reveal" aria-labelledby="saturn-callout-title">
+                <div class="saturn-callout-text">
+                    <p class="section-label">Feature planet</p>
+                    <h2 id="saturn-callout-title">Saturn gets its own deep dive</h2>
+                    <p>Rings made of billions of ice chunks, a permanent hexagonal storm, and moons with underground oceans — Saturn deserves more room.</p>
+                    <a class="btn-primary" href="saturn.html">Open the Saturn page</a>
+                </div>
+                <div class="saturn-callout-img">
+                    <img src="/Planets/saturn.jpg" alt="Saturn and its ring system photographed by the Cassini spacecraft" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <section class="outer-section" aria-labelledby="outer-title">
+            <div class="page-container">
+
+                <p class="section-label reveal">Beyond the asteroid belt</p>
+                <h2 id="outer-title" class="section-h2 reveal">The gas &amp; ice giants</h2>
+
+                <!-- outer planet images: 800×800px square crop -->
+                <div class="outer-grid" role="list">
+
+                    <article class="outer-card reveal" role="listitem" aria-labelledby="jupiter-title">
+                        <div class="outer-card-img">
+                            <img src="/Planets/jupiter.jpg" alt="Jupiter — swirling orange and cream cloud bands with the Great Red Spot" loading="lazy">
+                        </div>
+                        <div class="outer-card-body">
+                            <p class="planet-tag">05 · Gas giant</p>
+                            <h3 id="jupiter-title">Jupiter</h3>
+                            <p class="planet-tagline">The king of planets — a gravitational bodyguard.</p>
+                            <ul class="outer-facts" role="list">
+                                <li>More than twice as massive as all the other planets put together</li>
+                                <li>The Great Red Spot is a storm that has been raging for at least 350 years</li>
+                                <li>Over 90 confirmed moons, including Europa which may have a liquid ocean beneath its ice</li>
+                                <li>Its magnetic field is 14 times stronger than Earth's and stretches millions of kilometres</li>
+                                <li>Jupiter's gravity acts like a shield, pulling in comets and asteroids that might otherwise hit Earth</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="outer-card reveal reveal-d1" role="listitem" aria-labelledby="uranus-title">
+                        <div class="outer-card-img">
+                            <img src="/Planets/uranus.jpg" alt="Uranus — a pale cyan sphere with a faint ring system" loading="lazy">
+                        </div>
+                        <div class="outer-card-body">
+                            <p class="planet-tag">07 · Ice giant</p>
+                            <h3 id="uranus-title">Uranus</h3>
+                            <p class="planet-tagline">The sideways ice giant — rolling through space on its side.</p>
+                            <ul class="outer-facts" role="list">
+                                <li>Rotates on its side with a 98° axial tilt — likely caused by a massive ancient collision</li>
+                                <li>Methane gas in the upper atmosphere absorbs red light, giving Uranus its pale cyan colour</li>
+                                <li>The coldest planetary atmosphere in the solar system, reaching −224 °C</li>
+                                <li>Its 27 known moons are all named after characters from Shakespeare and Alexander Pope</li>
+                                <li>Scientists believe it rains diamonds deep in the atmosphere due to extreme pressure</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="outer-card reveal reveal-d2" role="listitem" aria-labelledby="neptune-title">
+                        <div class="outer-card-img">
+                            <img src="/Planets/neptune.jpg" alt="Neptune — a deep blue sphere with white cloud streaks" loading="lazy">
+                        </div>
+                        <div class="outer-card-body">
+                            <p class="planet-tag">08 · Ice giant</p>
+                            <h3 id="neptune-title">Neptune</h3>
+                            <p class="planet-tagline">The windiest world — storms raging at 2,100 km/h.</p>
+                            <ul class="outer-facts" role="list">
+                                <li>Most distant planet from the Sun at roughly 4.5 billion kilometres away</li>
+                                <li>Discovered in 1846 using mathematics alone, before anyone had actually seen it through a telescope</li>
+                                <li>Its largest moon Triton orbits in reverse and is slowly spiralling inward</li>
+                                <li>One full orbit of the Sun takes 165 Earth years — it only completed its first since discovery in 2011</li>
+                                <li>Has its own Great Dark Spot, a storm system similar in scale to Jupiter's Great Red Spot</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="video-section" aria-labelledby="video-title">
+            <div class="page-container">
+                <p class="section-label reveal">Watch</p>
+                <h2 id="video-title" class="section-h2 reveal">The solar system in motion</h2>
+                <div class="video-frame reveal">
+                    <iframe
+                        title="A guided tour of all eight planets in the solar system"
+                        src="https://www.youtube.com/embed/DMZ5WFRbSTc"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                    ></iframe>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer-bar" role="contentinfo">
+        <div class="footer-inner">
+            <p class="footer-copy">&copy; 2026 Big Planetarium, Bristol &mdash; Made by <strong>Vihanga</strong></p>
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="index.html">Milky Way</a>
+                <a href="solar-system.html">Planets</a>
+                <a href="saturn.html">Saturn</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="scripts/site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1399 @@
+/* ============================================================
+   GOOGLE FONTS
+   Three fonts are loaded here — one for headings, one for
+   small labels and code-style text, and one for body copy.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ============================================================
+   COLOUR AND SPACING VARIABLES
+   All the main colours, fonts, border radii, and max-widths
+   are stored here as custom properties. Changing one value
+   here updates it across the whole site at once.
+   ============================================================ */
+:root {
+    --void:  #040609;
+    --deep:  #080c1a;
+    --panel: rgba(8, 14, 30, 0.85);
+
+    --glass:     rgba(255, 255, 255, 0.04);
+    --glass-mid: rgba(255, 255, 255, 0.08);
+
+    --rim:        rgba(255, 255, 255, 0.12);
+    --rim-bright: rgba(255, 255, 255, 0.25);
+
+    --sol:  #f8c860; /* gold — all highlights */
+    --nova: #c8e8ff; /* stellar white — headings */
+
+    --text-primary:   #e8edf8;
+    --text-secondary: rgba(232, 237, 248, 0.55);
+    --text-dim:       rgba(232, 237, 248, 0.3);
+
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-mono:    'Space Mono', monospace;
+    --font-body:    'DM Sans', sans-serif;
+
+    --r-sm: 8px;
+    --r-md: 16px;
+    --r-lg: 28px;
+    --r-xl: 48px;
+
+    --wide: 80rem;
+    --read: 68rem;
+
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Reset box model and remove default spacing everywhere */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Smooth scroll when clicking anchor links */
+html { scroll-behavior: smooth; }
+
+/* Base page styles — dark background, light text, antialiased fonts */
+body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-primary);
+    background-color: var(--void);
+    overflow-x: hidden;
+    padding-top: 88px; /* leaves room for the fixed nav */
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Make sure images and videos never overflow their containers */
+img, video, iframe { display: block; max-width: 100%; }
+a   { color: inherit; }
+ul  { list-style: none; }
+
+/* ============================================================
+   STAR CANVAS
+   A <canvas> element is injected by site.js and placed behind
+   everything else. It draws and animates the twinkling stars.
+   ============================================================ */
+#star-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none; /* clicks pass straight through */
+}
+
+/* ============================================================
+   NEBULA BACKGROUND
+   Two large soft glowing blobs that drift slowly across the
+   screen to give the background a subtle nebula feel.
+   ============================================================ */
+.nebula-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Both blobs are made with pseudo-elements to keep the HTML clean */
+.nebula-bg::before,
+.nebula-bg::after {
+    content: '';
+    position: absolute;
+    background: radial-gradient(ellipse, rgba(61, 158, 255, 0.06) 0%, transparent 70%);
+    animation: nebula-drift 25s ease-in-out infinite alternate;
+}
+
+/* Top-left blob */
+.nebula-bg::before { top: -20%; left: -10%; width: 60%; height: 80%; }
+
+/* Bottom-right blob — slightly larger and moves in the opposite direction */
+.nebula-bg::after {
+    bottom: -20%; right: -10%;
+    width: 70%; height: 80%;
+    background: radial-gradient(ellipse, rgba(126, 184, 255, 0.04) 0%, transparent 70%);
+    animation-duration: 35s;
+    animation-direction: alternate-reverse;
+}
+
+/* The blobs drift slightly and grow a little over time */
+@keyframes nebula-drift {
+    to { transform: translate(5%, 3%) scale(1.1); }
+}
+
+/* ============================================================
+   SKIP LINK
+   Hidden off-screen by default. When a keyboard user presses
+   Tab, it appears and lets them jump straight to the content,
+   skipping past the nav. This is an accessibility feature.
+   ============================================================ */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1.5rem;
+    z-index: 9999;
+    padding: 0.6rem 1.2rem;
+    background: var(--sol);
+    color: var(--void);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: var(--r-sm);
+    transition: top 0.25s var(--ease-expo);
+}
+/* Slides into view when focused */
+.skip-link:focus { top: 1rem; }
+
+/* ============================================================
+   TOP NAV
+   Fixed to the top of the screen at all times. Starts with
+   no background so the hero shows through. Once the user
+   scrolls 30px, site.js adds the .scrolled class which brings
+   in the dark blurred background.
+   ============================================================ */
+.top-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1000;
+    padding: 1.25rem 2rem;
+    transition: padding 0.4s var(--ease-expo), background 0.4s;
+}
+
+/* Dark frosted glass look after scrolling */
+.top-header.scrolled {
+    padding: 0.75rem 2rem;
+    background: rgba(4, 6, 9, 0.92);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--rim);
+}
+
+/* Keeps the nav content centred with a max-width */
+.menu-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: var(--wide);
+    margin: 0 auto;
+}
+
+/* The site name in the top left — links back to the home page */
+.logo-area {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    text-decoration: none;
+    user-select: none; /* stops it being highlighted on double-click */
+}
+
+/* "Big" — large italic gold text */
+.logo-mark {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--sol);
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+/* "Planetarium · Bristol" — small spaced-out label next to it */
+.logo-name {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+/* Nav links sit in a row on the right side */
+.nav-links { display: flex; align-items: center; gap: 0.25rem; }
+
+.nav-links a {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: var(--r-sm);
+    transition: color 0.25s, background 0.25s;
+}
+
+/* Active and hovered links get a subtle background */
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+    color: var(--text-primary);
+    background: var(--glass);
+}
+
+/* A small gold dot appears under the current page's link */
+.nav-links a[aria-current="page"]::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--sol);
+    box-shadow: 0 0 6px var(--sol);
+}
+
+/* ============================================================
+   PAGE CONTAINER
+   A centred wrapper used on most sections to keep content
+   from stretching too wide on large screens.
+   ============================================================ */
+.page-container {
+    max-width: var(--read);
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* ============================================================
+   SECTION LABEL
+   The small gold uppercase text that appears above section
+   headings, e.g. "Our home galaxy" or "Deep Space Imagery".
+   The short line before it is drawn with a pseudo-element.
+   ============================================================ */
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sol);
+}
+
+/* The short gold line that sits to the left of the label text */
+.section-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--sol);
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   HERO SECTIONS
+   Shared styles for both the home page hero and the Saturn
+   page hero. The image sits behind the text as a background.
+   ============================================================ */
+.hero-section,
+.saturn-hero-section {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+/* The background image fills the full hero area */
+.hero-img,
+.saturn-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: hero-breathe 20s ease-in-out infinite alternate;
+    will-change: transform; /* hints to the browser to keep this on the GPU */
+}
+
+/* Dark gradient over the image so text stays readable */
+.hero-gradient,
+.saturn-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top, var(--void) 0%, rgba(4, 6, 9, 0.6) 40%, transparent 70%),
+        linear-gradient(to right, rgba(4, 6, 9, 0.7) 0%, transparent 60%);
+}
+
+/* The heading and buttons sit on top of the image */
+.hero-content,
+.saturn-hero-content {
+    position: relative;
+    z-index: 5;
+    padding: 4rem 2rem;
+    width: 100%;
+    max-width: var(--wide);
+    margin: 0 auto;
+}
+
+/* The hero image slowly zooms in and out to feel alive */
+@keyframes hero-breathe {
+    from { transform: scale(1); }
+    to   { transform: scale(1.08); }
+}
+
+/* Reusable entry animation — elements slide up and fade in */
+@keyframes reveal-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Home page hero fills the full screen height */
+.hero-section {
+    height: 100svh;
+    min-height: 600px;
+}
+
+/* The home hero image is dimmed so the text stands out */
+.hero-img { opacity: 0.4; }
+
+/* Large display heading — animates in on load */
+.hero-content h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 9vw, 7.5rem);
+    font-weight: 300;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--nova);
+    max-width: 14ch;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: reveal-up 1s var(--ease-expo) 0.5s forwards;
+}
+
+/* The italic word "cosmos" inside the heading is gold */
+.hero-content h1 em { font-style: italic; color: var(--sol); }
+
+/* Small label above the heading — fades in first */
+.hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--sol);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: reveal-up 0.9s var(--ease-expo) 0.3s forwards;
+}
+
+/* Short paragraph below the heading */
+.hero-subtext {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    max-width: 42ch;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: reveal-up 1s var(--ease-expo) 0.7s forwards;
+}
+
+/* The two buttons at the bottom of the hero */
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: reveal-up 1s var(--ease-expo) 0.9s forwards;
+}
+
+/* ============================================================
+   SCROLL CUE
+   The small vertical line and "Scroll" label in the bottom
+   right corner of the home hero. It pulses to draw attention.
+   ============================================================ */
+.scroll-cue {
+    position: absolute;
+    bottom: 2.5rem;
+    right: 2rem;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    opacity: 0;
+    animation: reveal-up 1s var(--ease-expo) 1.4s forwards;
+}
+
+/* The thin gold line that pulses up and down */
+.scroll-cue-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--sol), transparent);
+    animation: scroll-pulse 2s ease-in-out infinite;
+}
+
+@keyframes scroll-pulse {
+    0%, 100% { opacity: 0.6; transform: scaleY(1); }
+    50%       { opacity: 0.2; transform: scaleY(0.5); }
+}
+
+/* "Scroll" written vertically */
+.scroll-cue-text {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    writing-mode: vertical-rl;
+}
+
+/* ============================================================
+   BUTTONS
+   Two button styles used across the site — a solid gold one
+   for the main action and a transparent ghost one for lesser
+   actions like "Back to all planets".
+   ============================================================ */
+.btn-primary,
+.btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.85rem 1.8rem;
+    border-radius: var(--r-xl);
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s var(--ease-expo), box-shadow 0.3s;
+}
+
+/* Solid gold button — used for the main call to action */
+.btn-primary {
+    color: var(--void);
+    background: var(--sol);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(248, 200, 96, 0.35);
+}
+
+/* Transparent bordered button — for secondary actions */
+.btn-ghost {
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid var(--rim);
+}
+
+.btn-ghost:hover {
+    color: var(--text-primary);
+    border-color: var(--rim-bright);
+    background: var(--glass);
+    transform: translateY(-2px);
+}
+
+/* ============================================================
+   SECTION HEADING
+   The large serif headings used throughout the content
+   sections, separate from the hero h1.
+   ============================================================ */
+.section-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--nova);
+    margin: 0.5rem 0 2rem;
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   Elements with the .reveal class start invisible and slightly
+   lower on the page. When they enter the viewport, site.js
+   adds .visible and they animate into place.
+   Delay classes (.reveal-d1 etc.) stagger related elements.
+   ============================================================ */
+.reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s var(--ease-expo), transform 0.8s var(--ease-expo);
+}
+
+.reveal.visible { opacity: 1; transform: none; }
+
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+
+/* ============================================================
+   IMAGE GALLERY
+   The gallery on the home page shows one slide at a time.
+   All slides are stacked on top of each other; only the active
+   one is visible. JS swaps the .is-active class to change slide.
+   ============================================================ */
+.gallery-section { padding: 6rem 0; position: relative; z-index: 2; }
+
+/* Header text above the gallery */
+.gallery-section .section-header {
+    max-width: var(--read);
+    margin: 0 auto 3rem;
+    padding: 0 2rem;
+}
+
+/* Clips the slides so only the visible one shows */
+.gallery-track-wrap {
+    overflow: hidden;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* Fixed-size container — slides are stacked inside this */
+.gallery-strip {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+/* Each slide sits on top of the others, hidden by default */
+.gallery-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    overflow: hidden;
+    background: var(--deep);
+    will-change: opacity; /* keeps transitions smooth on the GPU */
+}
+
+/* The active slide fades in */
+.gallery-slide.is-active {
+    opacity: 1;
+    z-index: 1;
+}
+
+/* Slide image is slightly dimmed when inactive */
+.gallery-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    transition: opacity 0.4s;
+}
+
+/* Full brightness on the active slide */
+.gallery-slide.is-active img { opacity: 1; }
+
+/* Caption bar at the bottom of each slide */
+.slide-caption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 2rem 3rem;
+    background: linear-gradient(transparent, rgba(4, 6, 9, 0.85));
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+/* The name of the image, e.g. "Pillars of Creation" */
+.slide-caption-name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--nova);
+}
+
+/* The slide counter, e.g. "03 / 12" */
+.slide-caption-num {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+}
+
+/* Controls bar — prev/next buttons, dots, and counter */
+.gallery-ui {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: var(--read);
+    margin: 2rem auto 0;
+    padding: 0 2rem;
+}
+
+.gallery-btn-group { display: flex; gap: 0.5rem; }
+
+/* Round arrow buttons for previous and next */
+.gal-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--rim);
+    background: var(--glass);
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: background 0.25s, border-color 0.25s, color 0.25s;
+}
+
+.gal-btn:hover:not(:disabled) {
+    background: var(--glass-mid);
+    border-color: var(--rim-bright);
+    color: var(--text-primary);
+}
+
+/* Greyed out when at the first or last slide */
+.gal-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+/* Row of small dots, one per slide */
+.gallery-dots {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 60%;
+}
+
+.gdot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--rim);
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+/* The current slide's dot is gold and slightly larger */
+.gdot.is-active {
+    background: var(--sol);
+    box-shadow: 0 0 8px var(--sol);
+    transform: scale(1.4);
+}
+
+/* Current slide number shown as text, e.g. "3 / 12" */
+.gallery-counter {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+}
+
+/* ============================================================
+   MILKY WAY SECTION
+   Two-column layout on the home page — text and fact cards on
+   the left, the Milky Way illustration on the right.
+   ============================================================ */
+.galaxy-info { padding: 7rem 0; position: relative; z-index: 2; }
+
+/* Side-by-side columns with equal width */
+.galaxy-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+}
+
+/* The section heading */
+.galaxy-info h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--nova);
+    margin-bottom: 2rem;
+    max-width: 20ch;
+}
+
+/* The paragraph intro text */
+.galaxy-info > .page-container > .galaxy-layout > div > p {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 55ch;
+    margin-bottom: 3rem;
+}
+
+/* The three numbered fact cards stack vertically */
+.fact-cards { display: flex; flex-direction: column; gap: 1rem; }
+
+/* Each fact card has a number and a short fact */
+.fact-card {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    padding: 1.25rem 1.5rem;
+    background: var(--glass);
+    border: 1px solid var(--rim);
+    border-radius: var(--r-md);
+    transition: background 0.3s, border-color 0.3s, transform 0.3s var(--ease-expo);
+}
+
+/* Cards nudge right and brighten on hover */
+.fact-card:hover {
+    background: var(--glass-mid);
+    border-color: var(--rim-bright);
+    transform: translateX(4px);
+}
+
+/* The "01", "02", "03" label on each card */
+.fact-num {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--sol);
+    flex-shrink: 0;
+    padding-top: 0.15rem;
+    letter-spacing: 0.1em;
+}
+
+.fact-card p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* The square Milky Way image on the right */
+.galaxy-img-box {
+    position: relative;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    aspect-ratio: 1;
+    margin: 0;
+}
+
+.galaxy-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease-expo);
+}
+
+/* Slight zoom on hover */
+.galaxy-img-box:hover img { transform: scale(1.04); }
+
+/* Caption overlaid at the bottom of the image */
+.galaxy-img-box figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 1.5rem;
+    background: linear-gradient(transparent, rgba(4, 6, 9, 0.9));
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+/* ============================================================
+   VIDEO SECTION
+   Used on all three pages. A 16:9 iframe wrapper that keeps
+   the correct ratio at any width using the padding trick.
+   ============================================================ */
+.video-section { padding: 6rem 0; position: relative; z-index: 2; }
+
+.video-section h2 { margin: 0.5rem 0 2rem; }
+
+/* The padding-bottom trick: 56.25% = 9/16, giving a 16:9 ratio */
+.video-frame {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    border: 1px solid var(--rim);
+    box-shadow: 0 0 60px rgba(61, 158, 255, 0.08);
+}
+
+/* The iframe fills the full container */
+.video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ============================================================
+   PLANETS PAGE HEADER
+   The large heading at the top of solar-system.html before
+   the planet rows begin.
+   ============================================================ */
+.page-hero {
+    padding: 6rem 0 4rem;
+    position: relative;
+    z-index: 2;
+    border-bottom: 1px solid var(--rim);
+    margin-bottom: 5rem;
+}
+
+.page-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--nova);
+    margin: 0.75rem 0 1rem;
+}
+
+.page-hero p {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    max-width: 50ch;
+}
+
+/* Slightly smaller heading for the inner/outer planet sections */
+.planets-section-heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--nova);
+    margin: 0.5rem 0 2rem;
+}
+
+/* ============================================================
+   PLANET ROWS (inner planets)
+   Each planet is a full-width row — image on one side, text
+   on the other. Alternating rows use the .reversed class to
+   swap which side the image is on.
+   ============================================================ */
+.planet-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px; /* thin line between rows */
+    margin-bottom: 6rem;
+}
+
+/* Round the corners on the first and last row only */
+.planet-stack > article:first-child { border-radius: var(--r-md) var(--r-md) 0 0; overflow: hidden; }
+.planet-stack > article:last-child  { border-radius: 0 0 var(--r-md) var(--r-md); overflow: hidden; }
+
+/* Default layout — image on the left (420px), text fills the rest */
+.planet-row {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    transition: border-color 0.4s;
+}
+
+/* Reversed layout — text on the left, image on the right */
+.planet-row.reversed { grid-template-columns: 1fr 420px; }
+
+/* The image column — image is absolutely positioned to fill the height */
+.planet-row-img {
+    position: relative;
+    overflow: hidden;
+    background: var(--deep);
+    min-height: 380px;
+}
+
+/* Sends the image column to the right side when reversed */
+.planet-row.reversed .planet-row-img { order: 2; }
+
+/* The planet image fills the full column area */
+.planet-row-img img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: saturate(0.8); /* slightly desaturated by default */
+    transition: transform 0.8s var(--ease-expo), filter 0.4s;
+}
+
+/* Zooms in and restores colour on hover */
+.planet-row:hover .planet-row-img img {
+    transform: scale(1.06);
+    filter: saturate(1);
+}
+
+/* The text panel — frosted glass look */
+.planet-row-body {
+    padding: 3rem;
+    background: var(--panel);
+    border: 1px solid var(--rim);
+    backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: border-color 0.4s;
+}
+
+/* Text goes first (left) when the row is reversed */
+.planet-row.reversed .planet-row-body { order: 1; }
+
+/* Border gets a subtle gold tint when hovering the row */
+.planet-row:hover .planet-row-body { border-color: rgba(248, 200, 96, 0.2); }
+
+/* The small label above the planet name, e.g. "01 · Closest to the Sun" */
+.planet-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sol);
+    margin-bottom: 0.75rem;
+}
+
+/* The planet name heading */
+.planet-row h2 {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--nova);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+}
+
+/* The short italic tagline below the planet name */
+.planet-tagline {
+    font-family: var(--font-display);
+    font-size: 1.245rem;
+    font-style: italic;
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+}
+
+/* Short intro paragraph */
+.planet-intro {
+    font-size: 0.907rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+/* Two-column grid of facts at the bottom of each planet panel */
+.planet-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+}
+
+/* Each individual fact has a gold dash before it */
+.compact-fact {
+    font-size: 0.93rem;
+    color: var(--text-secondary);
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--rim);
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    line-height: 1.5;
+}
+
+.compact-fact::before {
+    content: '—';
+    color: var(--sol);
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+}
+
+/* ============================================================
+   SATURN CALLOUT (on planets page)
+   A wide banner between the inner and outer planets that
+   links to the dedicated Saturn page.
+   ============================================================ */
+.saturn-callout {
+    margin: 0 0 6rem;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 380px; /* text left, image right */
+    background: var(--glass);
+    border: 1px solid var(--rim);
+    transition: border-color 0.4s;
+}
+
+/* Border brightens on hover */
+.saturn-callout:hover { border-color: rgba(248, 200, 96, 0.3); }
+
+.saturn-callout-text { padding: 3rem 3.5rem; }
+
+.saturn-callout-text h2 {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--nova);
+    line-height: 1.1;
+    margin: 0.75rem 0 1rem;
+}
+
+.saturn-callout-text p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 1.75rem;
+}
+
+/* The Saturn image on the right side of the callout */
+.saturn-callout-img {
+    height: 280px;
+    overflow: hidden;
+    background: var(--deep);
+}
+
+.saturn-callout-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.8);
+    transition: transform 0.6s var(--ease-expo), filter 0.4s;
+}
+
+/* Zooms and saturates on hover */
+.saturn-callout:hover .saturn-callout-img img {
+    transform: scale(1.05);
+    filter: saturate(1);
+}
+
+/* ============================================================
+   OUTER PLANETS (Jupiter, Uranus, Neptune)
+   Three equal cards in a row. Each has a square image on top
+   and a list of facts below.
+   ============================================================ */
+.outer-section { padding: 6rem 0; position: relative; z-index: 2; }
+
+.outer-section h2 { margin: 0.75rem 0 3rem; }
+
+/* Three columns of equal width */
+.outer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.outer-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--glass);
+    border: 1px solid var(--rim);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    transition: border-color 0.4s, transform 0.4s var(--ease-expo), box-shadow 0.4s;
+}
+
+/* Card lifts up on hover */
+.outer-card:hover {
+    border-color: rgba(248, 200, 96, 0.3);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Square image at the top of each card */
+.outer-card-img {
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: var(--deep);
+    flex-shrink: 0;
+}
+
+.outer-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.7); /* desaturated by default */
+    transition: transform 0.6s var(--ease-expo), filter 0.4s;
+}
+
+/* Zooms and gets full colour on hover */
+.outer-card:hover .outer-card-img img {
+    transform: scale(1.08);
+    filter: saturate(1);
+}
+
+/* Text area below the image */
+.outer-card-body {
+    padding: 1.75rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.outer-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--nova);
+    margin-bottom: 0.4rem;
+}
+
+.outer-card .planet-tagline { margin-bottom: 1.25rem; font-size: 0.9rem; }
+
+/* List of facts pushed to the bottom of the card */
+.outer-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-top: auto;
+}
+
+/* Each fact has a gold dot before it */
+.outer-facts li {
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.4rem 0;
+    border-top: 1px solid var(--rim);
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.outer-facts li::before { content: '·'; color: var(--sol); flex-shrink: 0; }
+
+/* ============================================================
+   SATURN PAGE
+   The dedicated Saturn page has its own hero and a two-column
+   facts layout with a sticky image on the right.
+   ============================================================ */
+
+/* Saturn hero is shorter than the home hero — 80% of screen height */
+.saturn-hero-section { height: 80svh; min-height: 500px; }
+
+/* Slightly brighter image and a longer breathe animation */
+.saturn-hero-img {
+    opacity: 0.55;
+    object-position: center 60%; /* keeps Saturn in frame */
+    animation-duration: 22s;
+}
+
+/* Large heading that animates in */
+.saturn-hero-content h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--nova);
+    margin: 1rem 0 1.5rem;
+    opacity: 0;
+    animation: reveal-up 1s var(--ease-expo) 0.3s forwards;
+}
+
+/* "Lord of the rings." — second line of the heading in gold italic */
+.saturn-hero-content h1 span {
+    display: block;
+    font-style: italic;
+    color: var(--sol);
+}
+
+/* Intro paragraph below the heading */
+.saturn-hero-content p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    max-width: 50ch;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: reveal-up 1s var(--ease-expo) 0.5s forwards;
+}
+
+/* Back button animates in last */
+.saturn-hero-content .btn-ghost {
+    opacity: 0;
+    animation: reveal-up 1s var(--ease-expo) 0.7s forwards;
+}
+
+/* The facts section below the Saturn hero */
+.saturn-info-section { padding: 6rem 0; position: relative; z-index: 2; }
+
+.saturn-info-section h2 { margin: 0.75rem 0 3rem; }
+
+/* Facts list on the left, sticky image on the right */
+.saturn-two-col {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 4rem;
+    align-items: start;
+}
+
+/* The numbered list of Saturn facts */
+.saturn-facts { display: flex; flex-direction: column; gap: 0.75rem; }
+
+/* Each fact is a glass card with a number pulled from the data-n attribute */
+.saturn-facts li {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1rem 1.25rem;
+    background: var(--glass);
+    border: 1px solid var(--rim);
+    border-radius: var(--r-md);
+    font-size: 0.837rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    transition: background 0.3s, border-color 0.3s, transform 0.3s var(--ease-expo), color 0.3s;
+}
+
+/* Facts nudge right and get brighter on hover */
+.saturn-facts li:hover {
+    background: var(--glass-mid);
+    border-color: var(--rim-bright);
+    color: var(--text-primary);
+    transform: translateX(4px);
+}
+
+/* The number label (01–10) is read from the HTML data-n attribute — no extra HTML needed */
+.saturn-facts li::before {
+    content: attr(data-n);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    color: var(--sol);
+    flex-shrink: 0;
+    padding-top: 0.2rem;
+    letter-spacing: 0.1em;
+}
+
+/* The ring detail image sticks to the top of the viewport as you scroll */
+.saturn-img-figure {
+    position: sticky;
+    top: 6rem;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    border: 1px solid var(--rim);
+}
+
+.saturn-img-figure img {
+    width: 100%;
+    display: block;
+    transition: transform 0.6s var(--ease-expo);
+}
+
+.saturn-img-figure:hover img { transform: scale(1.04); }
+
+/* Caption below the image */
+.saturn-img-figure figcaption {
+    padding: 0.875rem 1.25rem;
+    background: var(--panel);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--text-dim);
+}
+
+/* ============================================================
+   FOOTER
+   Simple bar at the bottom of every page. Copyright on the
+   left, nav links on the right.
+   ============================================================ */
+.footer-bar {
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--rim);
+    position: relative;
+    z-index: 2;
+}
+
+.footer-inner {
+    max-width: var(--wide);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+/* Copyright text */
+.footer-copy {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+}
+
+/* Author name "Vihanga" in gold */
+.footer-copy strong { color: var(--sol); font-weight: 400; }
+
+/* Footer nav links sit in a row */
+.footer-links { display: flex; gap: 2rem; }
+
+.footer-links a {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--text-primary); }
+
+/* ============================================================
+   FOCUS STYLES
+   A gold outline appears around any element that has keyboard
+   focus. This helps keyboard and screen reader users see
+   where they are on the page.
+   ============================================================ */
+:focus-visible {
+    outline: 2px solid var(--sol);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* ============================================================
+   TABLET BREAKPOINT (below 900px)
+   Multi-column layouts switch to single columns, and the
+   sticky Saturn image becomes static.
+   ============================================================ */
+@media (max-width: 900px) {
+    body { padding-top: 72px; }
+
+    /* Milky Way section stacks vertically */
+    .galaxy-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+
+    /* Planet rows go full width — image stacks above text */
+    .planet-row,
+    .planet-row.reversed { grid-template-columns: 1fr; }
+
+    /* Reset the order so reversed rows still show image first on mobile */
+    .planet-row.reversed .planet-row-img,
+    .planet-row.reversed .planet-row-body { order: unset; }
+
+    .planet-row-img { height: 280px; min-height: unset; }
+    .planet-facts   { grid-template-columns: 1fr; } /* facts go single column too */
+
+    /* Outer planet cards stack vertically */
+    .outer-grid { grid-template-columns: 1fr; }
+
+    /* Saturn callout goes single column, image on top */
+    .saturn-callout { grid-template-columns: 1fr; }
+    .saturn-callout-img { height: 220px; order: -1; }
+
+    /* Saturn facts and image stack */
+    .saturn-two-col { grid-template-columns: 1fr; }
+    .saturn-img-figure { position: static; } /* no longer sticky on mobile */
+
+    /* Footer stacks and centres */
+    .footer-inner { flex-direction: column; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+}
+
+/* ============================================================
+   MOBILE BREAKPOINT (below 640px)
+   Extra adjustments for small phone screens.
+   ============================================================ */
+@media (max-width: 640px) {
+    /* Nav stacks logo above links */
+    .top-header { padding: 1rem; }
+    .menu-bar   { flex-direction: column; gap: 0.75rem; }
+
+    /* Less padding inside the hero and panels */
+    .hero-content            { padding: 2rem 1.5rem; }
+    .saturn-hero-content h1  { font-size: 2.8rem; }
+
+    .page-container      { padding: 0 1.25rem; }
+    .planet-row-body     { padding: 2rem 1.5rem; }
+    .saturn-callout-text { padding: 2rem; }
+
+    /* Slightly smaller buttons on mobile */
+    .btn-primary,
+    .btn-ghost { font-size: 0.65rem; padding: 0.75rem 1.4rem; }
+}
